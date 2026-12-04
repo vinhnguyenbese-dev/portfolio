@@ -24,6 +24,16 @@ Tuỳ chọn khi chạy:
 - `-content đường/dẫn/portfolio.json` và `-media đường/dẫn/media`: khi nội dung không nằm ở `../content`.
 - `-static ../web/dist`: phục vụ giao diện từ một thư mục thay vì bản đã gói trong file chạy.
 
+## Chạy bằng Docker
+
+Chỉ cần Docker, không cần cài Node.js hay Go:
+
+```
+docker compose up -d --build
+```
+
+Mở http://localhost:8787. Thư mục `content/` được gắn vào container, nên sửa `content/portfolio.json` hoặc thêm ảnh vào `content/media/` rồi tải lại trang là thấy, không cần build lại. Sửa code thì chạy lại lệnh trên. Tắt: `docker compose down`.
+
 ## Khi đang sửa giao diện
 
 Chạy server Go như trên ở một cửa sổ, rồi ở cửa sổ khác:

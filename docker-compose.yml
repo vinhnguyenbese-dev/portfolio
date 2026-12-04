@@ -1,0 +1,13 @@
+name: portfolio
+
+services:
+  portfolio:
+    build: .
+    image: portfolio:local
+    ports:
+      - "8787:8787"
+    # The server rereads the content file when it changes, so edits to content/ show on reload
+    # without rebuilding the image.
+    volumes:
+      - ./content:/app/content:ro
+    restart: unless-stopped
