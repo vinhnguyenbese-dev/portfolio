@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.superpowers/
+server/bin/
+server/static/dist/
+*.tsbuildinfo
+.claude/
+.playwright-mcp/

@@ -1,0 +1,150 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0a0806;
+  color: #e6d6b4;
+  font-family: 'IBM Plex Mono', 'Courier New', monospace;
+}
+
+.stage {
+  position: fixed;
+  inset: 0;
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+/* Taskbar: a tab hanging from the top edge */
+.taskbar {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(760px, 94vw);
+  height: 62px;
+  z-index: 10;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.6));
+}
+
+.taskbar-shape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.taskbar-shape path {
+  fill: #15100c;
+  stroke: #7a5532;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.taskbar ul {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: 0;
+  bottom: 10%;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  list-style: none;
+}
+
+.taskbar button {
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: #d9c8a4;
+  font: 700 clamp(10px, 1.6vw, 14px) 'IBM Plex Mono', monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 4px 4px;
+}
+
+.taskbar button:hover,
+.taskbar button:focus-visible {
+  color: #fff;
+  outline: none;
+}
+
+.taskbar button.on {
+  color: #fff;
+  border-bottom-color: #c0242b;
+}
+
+/* Bottom hint and the look-up button */
+.hud {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.hint {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: rgba(230, 214, 180, 0.7);
+  text-align: center;
+  padding: 0 16px;
+}
+
+.up {
+  pointer-events: auto;
+  font: 700 12px 'IBM Plex Mono', monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e6d6b4;
+  background: rgba(20, 14, 10, 0.8);
+  border: 1px solid #7a5532;
+  border-radius: 999px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+.up:hover {
+  background: rgba(60, 40, 24, 0.95);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.hud-row {
+  display: flex;
+  gap: 10px;
+}
+
+.up:disabled {
+  opacity: 0.35;
+  cursor: default;
+}

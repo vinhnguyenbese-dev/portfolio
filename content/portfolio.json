@@ -1,0 +1,277 @@
+{
+  "profile": {
+    "name": "Vinh Nguyen",
+    "role": "Backend Developer",
+    "years": "Hơn 1 năm (gồm 5 tháng thực tập)",
+    "seeking": "Backend Developer: Go, C#/.NET",
+    "location": "Bảo Lộc, Lâm Đồng",
+    "intro": "Backend developer, hơn 1 năm làm dịch vụ C#/.NET chạy thật: REST API, nhập dữ liệu từ bên thứ ba (Etsy, Amazon SP-API, Gmail, Outlook, webhook), truy vấn báo cáo và tối ưu SQL (27 s xuống 0.9 s). Hiện đang tự làm một backend Go (Gin, MySQL, sqlc, Docker).",
+    "outside": "Học vấn: cử nhân Kỹ thuật phần mềm (2025), đang học thêm cử nhân Ngôn ngữ Anh. Đọc tài liệu kỹ thuật bằng tiếng Anh."
+  },
+  "projects": [
+    {
+      "id": "finance-api",
+      "title": "finance-api",
+      "short": "finance-api (Go)",
+      "role": "Tự làm (dự án cá nhân)",
+      "duration": "11/2026 đến nay",
+      "team": "1 người",
+      "summary": "REST API quản lý tài chính cá nhân viết bằng Go: nhập file sao kê ngân hàng rồi biến thành biểu đồ cột theo tuần và theo danh mục.",
+      "problem": "Giữ chi tiêu cá nhân trong tầm kiểm soát bằng chính dữ liệu trong sao kê ngân hàng, xem theo tuần và theo danh mục.",
+      "architecture": [
+        {
+          "name": "Handler",
+          "tech": "Gin, REST API"
+        },
+        {
+          "name": "Service",
+          "tech": "phân loại, thống kê"
+        },
+        {
+          "name": "Repository",
+          "tech": "database/sql + sqlc"
+        },
+        {
+          "name": "MySQL 8",
+          "tech": "golang-migrate"
+        }
+      ],
+      "work": [
+        "Nhập tay hoặc import sao kê CSV/XLSX, báo lỗi theo từng dòng",
+        "Chặn import trùng bằng unique key",
+        "Tự phân loại: khớp từ khoá, rồi học luật từ chính những lần người dùng sửa",
+        "API thống kê theo tuần và theo danh mục; goroutine job idempotent tổng hợp chi tiêu mỗi tuần",
+        "Chia lớp handler → service → repository, dùng sqlc thay ORM, lưu tiền bằng BIGINT"
+      ],
+      "results": [
+        "Đang làm, bắt đầu từ 11/2026",
+        "Có table-driven test, chạy bằng Docker Compose, có CI"
+      ],
+      "lessons": [],
+      "tech": [
+        "Go",
+        "Gin",
+        "MySQL 8",
+        "sqlc",
+        "golang-migrate",
+        "Docker"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/vinhnguyenbese-dev/finance-api"
+        }
+      ],
+      "color": "#1d2a45",
+      "featured": true
+    },
+    {
+      "id": "desify-sms",
+      "title": "SMS tại Desify",
+      "short": "Desify: SMS",
+      "role": "Fullstack Developer",
+      "duration": "02/2026 đến nay",
+      "team": "",
+      "summary": "SMS là hệ thống quản lý đơn hàng nội bộ của Desify: khoảng 825 đơn mỗi ngày từ 42 shop Etsy và 2 store Amazon, khoảng 24 nhân viên chăm sóc khách hàng dùng hằng ngày.",
+      "problem": "Dữ liệu đổ về SMS từ nhiều nguồn: 42 shop Etsy, 2 store Amazon, 248 hộp thư Gmail và máy của nhân viên. Lỗi ở một nguồn không được làm dừng nguồn khác, email không được gửi trùng, nhãn vận chuyển không được mua hai lần, ảnh phải riêng tư mà vẫn xem được. Một số màn hình lại chạy chậm: danh sách đơn hàng tốn 27 s CPU.",
+      "architecture": [
+        {
+          "name": "Etsy, Amazon, Gmail",
+          "tech": "API, CSV, Pub/Sub"
+        },
+        {
+          "name": "ASP.NET Core Web API",
+          "tech": ".NET 8, job chạy nền"
+        },
+        {
+          "name": "SQL Server, Azure",
+          "tech": "dữ liệu, ảnh riêng tư"
+        },
+        {
+          "name": "Angular, SignalR",
+          "tech": "giao diện nhân viên"
+        }
+      ],
+      "work": [
+        "Tăng tốc truy vấn: lấy ID của trang trước rồi mới join, bỏ GROUP BY 28 cột và các join không dùng",
+        "Chuyển truy vấn EF LINQ sang Dapper, gộp 4 lần gọi database thành 1",
+        "Nhận Gmail qua Pub/Sub push, polling làm dự phòng, cảnh báo khi push bị ngắt",
+        "Mỗi hộp thư một kênh chạy nền riêng, không gửi trùng; làm bộ đồng bộ tương tự cho Outlook",
+        "Nhập receipt và listing qua Etsy API v3; đơn Amazon qua SP-API và file CSV xuất từ Seller Central",
+        "Tách lỗi theo từng store: một store lỗi không làm dừng các store khác",
+        "Thiết kế bảng SQL Server cho đơn hàng và tin nhắn người mua; viết truy vấn tổng hợp doanh số và phân tích khối lượng việc chăm sóc khách hàng",
+        "Ảnh để riêng tư trên Azure Blob Storage, trả qua SAS URL do API ký: 15 phút khi xem đơn, 3 ngày cho file in gửi xưởng",
+        "Nâng EasyPost SDK từ 3.6 lên 6.9, gom về một service dùng chung, sửa lỗi mua nhãn hai lần",
+        "Chrome extension đồng bộ tin nhắn Etsy và Amazon vào SMS",
+        "Backend SignalR cho agent truy cập từ xa trên máy Windows và macOS"
+      ],
+      "results": [
+        "Danh sách đơn hàng: 27 s → 0.9 s CPU",
+        "Danh sách thiết kế: 14.7 s → 0.3 s",
+        "Khoảng 1700 email mỗi ngày từ 248 hộp thư Gmail",
+        "Etsy: khoảng 300 đơn và 40 listing mỗi ngày; Amazon: khoảng 100 đơn mỗi ngày",
+        "Khoảng 690 nhãn vận chuyển mỗi ngày",
+        "Khoảng 2500 tin nhắn mỗi ngày từ 54 máy; agent chạy trên 73 máy"
+      ],
+      "lessons": [],
+      "tech": [
+        "C#",
+        ".NET 8",
+        "ASP.NET Core Web API",
+        "EF Core",
+        "Dapper",
+        "SQL Server",
+        "SignalR",
+        "Angular",
+        "Azure Blob Storage",
+        "Gmail API",
+        "Google Cloud Pub/Sub",
+        "Outlook",
+        "Etsy API v3",
+        "Amazon SP-API",
+        "EasyPost",
+        "Chrome Extensions"
+      ],
+      "links": [],
+      "color": "#5a1d1a",
+      "featured": true
+    },
+    {
+      "id": "iot-lab",
+      "title": "Dữ liệu IoT phòng thí nghiệm",
+      "short": "IoT qua MQTT",
+      "role": "Desktop Developer (thực tập)",
+      "duration": "2025, 5 tháng",
+      "team": "",
+      "summary": "Ứng dụng desktop cho phòng thí nghiệm vật lý của Trường Đại học Sư phạm TP. Hồ Chí Minh: nhận dữ liệu từ thiết bị, vẽ biểu đồ trực tiếp và xem lại các buổi thí nghiệm cũ.",
+      "problem": "Thiết bị gửi dữ liệu JSON qua MQTT, 100 đến 200 tin mỗi giây, cần lưu lại và hiển thị ngay trong lúc đo.",
+      "architecture": [
+        {
+          "name": "Thiết bị thí nghiệm",
+          "tech": "MQTT, JSON"
+        },
+        {
+          "name": "Ứng dụng desktop",
+          "tech": "C#, Avalonia"
+        },
+        {
+          "name": "SQL Server",
+          "tech": "lưu các buổi thí nghiệm"
+        }
+      ],
+      "work": [
+        "Nhận dữ liệu từ thiết bị qua MQTT, 100 đến 200 tin mỗi giây",
+        "Lưu dữ liệu vào SQL Server",
+        "Vẽ biểu đồ trực tiếp",
+        "Làm trang xem lại các buổi thí nghiệm"
+      ],
+      "results": [
+        "Biểu đồ cập nhật trực tiếp trong lúc đo",
+        "Xem lại được các buổi thí nghiệm cũ"
+      ],
+      "lessons": [],
+      "tech": [
+        "C#",
+        "Avalonia",
+        "MQTT",
+        "SQL Server"
+      ],
+      "links": [],
+      "color": "#2f3b3b",
+      "featured": true
+    }
+  ],
+  "skills": {
+    "groups": [
+      {
+        "name": "Ngôn ngữ",
+        "items": [
+          "Go",
+          "C#",
+          "SQL",
+          "TypeScript/JavaScript"
+        ]
+      },
+      {
+        "name": "Backend",
+        "items": [
+          "ASP.NET Core Web API",
+          "Gin",
+          "REST API",
+          "Webhook",
+          "Background job",
+          "SignalR",
+          "Polly"
+        ]
+      },
+      {
+        "name": "Cơ sở dữ liệu",
+        "items": [
+          "SQL Server",
+          "MySQL 8",
+          "SQLite",
+          "EF Core",
+          "Dapper",
+          "sqlc",
+          "golang-migrate"
+        ]
+      },
+      {
+        "name": "Tích hợp",
+        "items": [
+          "Etsy API v3",
+          "Amazon SP-API",
+          "Gmail API",
+          "Google Cloud Pub/Sub",
+          "Outlook",
+          "EasyPost",
+          "MQTT"
+        ]
+      },
+      {
+        "name": "DevOps và khác",
+        "items": [
+          "Docker Compose",
+          "Azure Blob Storage",
+          "Azure CI/CD",
+          "Git",
+          "Angular",
+          "React",
+          "Chrome Extensions"
+        ]
+      }
+    ],
+    "onBoard": [
+      "Go",
+      "C#",
+      "SQL Server",
+      "Docker"
+    ]
+  },
+  "experience": [
+    {
+      "when": "02/2026 đến nay",
+      "company": "Desify",
+      "role": "Fullstack Developer",
+      "notes": [
+        "SMS: hệ thống quản lý đơn hàng nội bộ, khoảng 825 đơn mỗi ngày từ 42 shop Etsy và 2 store Amazon, khoảng 24 nhân viên chăm sóc khách hàng dùng hằng ngày",
+        "C#, .NET 8, ASP.NET Core Web API, EF Core, Dapper, SQL Server, SignalR, Angular, Azure"
+      ]
+    },
+    {
+      "when": "2025",
+      "company": "Trường ĐH Sư phạm TP.HCM",
+      "role": "Desktop Developer (thực tập)",
+      "notes": [
+        "Nhận dữ liệu IoT từ thiết bị phòng thí nghiệm vật lý qua MQTT, lưu SQL Server, vẽ biểu đồ trực tiếp",
+        "C#, Avalonia, MQTT, SQL Server"
+      ]
+    }
+  ],
+  "contact": {
+    "email": "vinhnguyenbe.se@gmail.com",
+    "github": "https://github.com/vinhnguyenbese-dev",
+    "linkedin": "",
+    "cv": ""
+  }
+}

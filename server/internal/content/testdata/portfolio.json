@@ -1,0 +1,283 @@
+{
+  "profile": {
+    "name": "Tên Của Bạn",
+    "role": "Backend Developer",
+    "years": "3 năm",
+    "seeking": "Backend hoặc Fullstack (Go, React)",
+    "location": "TP. Hồ Chí Minh",
+    "intro": "Lập trình viên backend, thích hệ thống chạy ổn định và code dễ đọc. Viết Go cho API và dịch vụ nền, React cho giao diện quản trị. Thay đoạn này bằng giới thiệu thật của bạn.",
+    "outside": "Ngoài giờ code: đọc sách, chạy bộ, viết blog kỹ thuật. Thay đoạn này bằng sở thích thật của bạn."
+  },
+  "projects": [
+    {
+      "id": "chat",
+      "title": "App chat realtime",
+      "short": "App chat realtime",
+      "role": "Backend lead",
+      "duration": "3 tháng",
+      "team": "4 người",
+      "summary": "Ứng dụng nhắn tin theo nhóm, tin nhắn đến tức thì, chạy được khi mạng chập chờn.",
+      "problem": "Nhóm làm việc cần kênh chat nội bộ, không muốn phụ thuộc dịch vụ bên ngoài. Tin nhắn phải đến ngay và không mất khi người dùng rớt mạng.",
+      "architecture": [
+        {
+          "name": "Trình duyệt",
+          "tech": "React"
+        },
+        {
+          "name": "Gateway WebSocket",
+          "tech": "Go"
+        },
+        {
+          "name": "Hàng đợi tin nhắn",
+          "tech": "Redis Streams"
+        },
+        {
+          "name": "Lưu trữ",
+          "tech": "PostgreSQL"
+        }
+      ],
+      "work": [
+        "Thiết kế giao thức tin nhắn qua WebSocket",
+        "Viết gateway Go giữ kết nối, tự nối lại khi rớt mạng",
+        "Đảm bảo tin nhắn không trùng, không mất",
+        "Viết test tải để đo số kết nối đồng thời"
+      ],
+      "results": [
+        "[Điền số liệu thật: số người dùng, độ trễ, số kết nối]"
+      ],
+      "lessons": [
+        "Thiết kế cho trường hợp rớt mạng ngay từ đầu",
+        "Đo trước, tối ưu sau"
+      ],
+      "tech": [
+        "Go",
+        "React",
+        "WebSocket",
+        "PostgreSQL",
+        "Redis"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/your-username/chat"
+        },
+        {
+          "label": "Demo",
+          "url": "https://example.com"
+        }
+      ],
+      "color": "#5a1d1a",
+      "featured": true
+    },
+    {
+      "id": "payment",
+      "title": "API thanh toán",
+      "short": "API thanh toán",
+      "role": "Backend developer",
+      "duration": "5 tháng",
+      "team": "6 người",
+      "summary": "Dịch vụ nhận và đối soát thanh toán cho một cửa hàng trực tuyến.",
+      "problem": "Đơn hàng bị trừ tiền hai lần khi cổng thanh toán phản hồi chậm. Kế toán phải đối soát tay mỗi cuối ngày.",
+      "architecture": [
+        {
+          "name": "Cửa hàng",
+          "tech": "React"
+        },
+        {
+          "name": "API thanh toán",
+          "tech": "Go"
+        },
+        {
+          "name": "Cổng thanh toán",
+          "tech": "Webhook"
+        },
+        {
+          "name": "Sổ cái",
+          "tech": "PostgreSQL"
+        }
+      ],
+      "work": [
+        "Thêm khoá chống trùng (idempotency key) cho mọi yêu cầu trừ tiền",
+        "Viết bộ đối soát tự động chạy mỗi đêm",
+        "Đóng gói dịch vụ bằng Docker, viết CI"
+      ],
+      "results": [
+        "[Điền số liệu thật: số giao dịch, lỗi giảm bao nhiêu]"
+      ],
+      "lessons": [
+        "Tiền thì phải ghi sổ trước, xử lý sau"
+      ],
+      "tech": [
+        "Go",
+        "PostgreSQL",
+        "Docker"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/your-username/payment"
+        }
+      ],
+      "color": "#1f3a2a",
+      "featured": true
+    },
+    {
+      "id": "shop",
+      "title": "Web bán hàng",
+      "short": "Web bán hàng",
+      "role": "Fullstack developer",
+      "duration": "4 tháng",
+      "team": "3 người",
+      "summary": "Trang bán hàng có giỏ hàng, tìm kiếm, và trang quản trị đơn hàng.",
+      "problem": "Cửa hàng nhỏ bán qua mạng xã hội, đơn hàng ghi tay và hay sót.",
+      "architecture": [
+        {
+          "name": "Trang bán hàng",
+          "tech": "React"
+        },
+        {
+          "name": "API",
+          "tech": "Go"
+        },
+        {
+          "name": "Cơ sở dữ liệu",
+          "tech": "PostgreSQL"
+        }
+      ],
+      "work": [
+        "Dựng giao diện giỏ hàng và thanh toán",
+        "Viết API đơn hàng, tồn kho",
+        "Trang quản trị cho chủ shop"
+      ],
+      "results": [
+        "[Điền số liệu thật: số đơn mỗi tháng]"
+      ],
+      "lessons": [
+        "Hỏi người dùng thật trước khi làm tính năng"
+      ],
+      "tech": [
+        "React",
+        "Go",
+        "PostgreSQL"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/your-username/shop"
+        }
+      ],
+      "color": "#1d2a45",
+      "featured": true
+    },
+    {
+      "id": "tool",
+      "title": "Tool nội bộ",
+      "short": "Tool nội bộ",
+      "role": "Tác giả chính",
+      "duration": "1 tháng",
+      "team": "1 người",
+      "summary": "Công cụ dòng lệnh giúp đội vận hành triển khai và xem log nhanh hơn.",
+      "problem": "Mỗi lần triển khai phải chạy tay hơn chục lệnh, dễ sai thứ tự.",
+      "architecture": [
+        {
+          "name": "Dòng lệnh",
+          "tech": "Go (cobra)"
+        },
+        {
+          "name": "Máy chủ",
+          "tech": "Docker"
+        }
+      ],
+      "work": [
+        "Gom quy trình triển khai thành một lệnh",
+        "Thêm lệnh xem log theo dịch vụ"
+      ],
+      "results": [
+        "[Điền số liệu thật: thời gian triển khai trước và sau]"
+      ],
+      "lessons": [
+        "Công cụ nhỏ, đúng chỗ đau, được dùng nhiều nhất"
+      ],
+      "tech": [
+        "Go",
+        "Docker"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/your-username/tool"
+        }
+      ],
+      "color": "#4a3218",
+      "featured": true
+    }
+  ],
+  "skills": {
+    "groups": [
+      {
+        "name": "Backend",
+        "items": [
+          "Go",
+          "PostgreSQL",
+          "Redis",
+          "REST",
+          "gRPC"
+        ]
+      },
+      {
+        "name": "Frontend",
+        "items": [
+          "React",
+          "TypeScript"
+        ]
+      },
+      {
+        "name": "Hạ tầng",
+        "items": [
+          "Docker",
+          "Linux",
+          "CI/CD"
+        ]
+      }
+    ],
+    "onBoard": [
+      "Go",
+      "React",
+      "PostgreSQL",
+      "Docker"
+    ]
+  },
+  "experience": [
+    {
+      "when": "2024 đến nay",
+      "company": "Công ty A",
+      "role": "Backend Developer",
+      "notes": [
+        "Phụ trách dịch vụ thanh toán",
+        "Hướng dẫn 2 bạn mới"
+      ]
+    },
+    {
+      "when": "2022 đến 2024",
+      "company": "Công ty B",
+      "role": "Fullstack Developer",
+      "notes": [
+        "Làm web bán hàng và trang quản trị"
+      ]
+    },
+    {
+      "when": "2021",
+      "company": "Công ty C",
+      "role": "Thực tập sinh",
+      "notes": [
+        "Viết công cụ nội bộ bằng Go"
+      ]
+    }
+  ],
+  "contact": {
+    "email": "ban@example.com",
+    "github": "https://github.com/your-username",
+    "linkedin": "https://linkedin.com/in/your-username",
+    "cv": "/cv.pdf"
+  }
+}
