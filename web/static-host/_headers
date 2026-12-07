@@ -1,0 +1,14 @@
+# Headers for a static host (Cloudflare Pages, Netlify), copied into the build by
+# `npm run build:static`. They repeat what the Go server sends (server/internal/web/web.go);
+# a Go test keeps the two in step.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/media/*
+  Cache-Control: public, max-age=3600

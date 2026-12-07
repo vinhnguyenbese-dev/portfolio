@@ -21,14 +21,17 @@ async function loadFonts() {
 }
 
 /** Content from the Go server. Without it (only `npm run dev` running) the copy of
- * content/portfolio.json bundled at build time is used, so the page still opens. */
+ * content/portfolio.json bundled at build time is used, so the page still opens. The static build
+ * (`npm run build:static`) has no server to ask and goes straight to the bundled copy. */
 async function loadContent(): Promise<Portfolio> {
-  try {
-    const res = await fetch('/api/portfolio', { signal: AbortSignal.timeout(4000) })
-    if (res.ok) return (await res.json()) as Portfolio
-    console.warn(`/api/portfolio answered ${res.status}, using the bundled content`)
-  } catch (err) {
-    console.warn('Content server unreachable, using the bundled content', err)
+  if (import.meta.env.MODE !== 'static') {
+    try {
+      const res = await fetch('/api/portfolio', { signal: AbortSignal.timeout(4000) })
+      if (res.ok) return (await res.json()) as Portfolio
+      console.warn(`/api/portfolio answered ${res.status}, using the bundled content`)
+    } catch (err) {
+      console.warn('Content server unreachable, using the bundled content', err)
+    }
   }
   return (await import('../../content/portfolio.json')).default as Portfolio
 }

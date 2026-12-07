@@ -203,6 +203,25 @@ func TestSecurityHeaders(t *testing.T) {
 	}
 }
 
+// The static build (npm run build:static) hands these headers to the static host in a _headers
+// file; it must say what the server says.
+func TestStaticHostHeadersMatchTheServer(t *testing.T) {
+	raw, err := os.ReadFile("../../../web/static-host/_headers")
+	if err != nil {
+		t.Fatal(err)
+	}
+	headers := string(raw)
+	for _, want := range []string{
+		"Content-Security-Policy: " + csp,
+		"X-Content-Type-Options: nosniff",
+		"Referrer-Policy: strict-origin-when-cross-origin",
+	} {
+		if !strings.Contains(headers, want) {
+			t.Errorf("web/static-host/_headers lacks %q", want)
+		}
+	}
+}
+
 func TestMissingFrontendBuildSaysHowToFixIt(t *testing.T) {
 	rec := do(newTestHandler(t, fstest.MapFS{}), "GET", "/", nil)
 	if rec.Code != http.StatusServiceUnavailable {

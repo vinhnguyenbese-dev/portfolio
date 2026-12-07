@@ -34,6 +34,20 @@ docker compose up -d --build
 
 Mở http://localhost:8787. Thư mục `content/` được gắn vào container, nên sửa `content/portfolio.json` hoặc thêm ảnh vào `content/media/` rồi tải lại trang là thấy, không cần build lại. Sửa code thì chạy lại lệnh trên. Tắt: `docker compose down`.
 
+## Đưa lên mạng miễn phí (Cloudflare Pages)
+
+Trang chạy được không cần server Go. `npm run build:static` tạo bản tĩnh trong `web/dist`: trang đọc nội dung đã gói lúc build, kèm file `_headers` (các header bảo mật giống server Go) và ảnh trong `content/media/`.
+
+Làm một lần trên dashboard Cloudflare:
+
+1. Tạo project Pages, nối với GitHub, chọn repo này.
+2. Root directory: `web`. Build command: `npm ci && npm run build:static`. Build output directory: `dist`.
+3. Lưu. Cloudflare build xong sẽ cho địa chỉ dạng `<tên>.pages.dev`.
+
+Sau đó mỗi lần push lên `main`, trang tự build lại. Phiên bản Node lấy từ `web/.node-version`. Khác với server Go, bản tĩnh không tự đọc lại nội dung: sửa `content/portfolio.json` thì push lên để build lại.
+
+Xem thử bản tĩnh trên máy: trong `web/`, chạy `npm run build:static` rồi `npm run preview -- --mode static`, mở http://localhost:4173.
+
 ## Khi đang sửa giao diện
 
 Chạy server Go như trên ở một cửa sổ, rồi ở cửa sổ khác:
