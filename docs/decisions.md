@@ -21,6 +21,7 @@ Ghi lại trong lúc bàn thiết kế. Mỗi dòng là quyết định của ch
 | 2026-12-03 | Có mũi tên ở góc dưới bên trái và bên phải trang sách để bấm lật trang, cho người không muốn kéo. |
 | 2026-12-04 | Code để công khai trên GitHub (repo `portfolio`). Có thể chạy bằng `docker compose up -d --build`. |
 | 2026-12-07 | Đưa trang lên mạng miễn phí bằng Cloudflare Pages, dạng trang tĩnh nối với repo GitHub. |
+| 2026-12-07 | Thêm cấu hình cho Vercel, để đưa phần giao diện lên Vercel. |
 
 ## Lựa chọn kỹ thuật (Claude tự quyết, chủ trang có thể đổi)
 
@@ -39,6 +40,7 @@ Ghi lại trong lúc bàn thiết kế. Mỗi dòng là quyết định của ch
 - Mũi tên lật trang in trên giấy ở góc ngoài phía dưới, lật theo trang như một dấu in. Trang trái đầu tiên không có mũi tên lùi (lùi nữa là gập bìa), trang phải cuối cùng không có mũi tên tới. Bấm mũi tên giống bấm phím mũi tên trên bàn phím.
 - Khi ngắt dòng, số đi liền đơn vị ngắn (chữ Latin tối đa 3 ký tự hoặc %, ví dụ "0.9 s", "120 MB"), và mũi tên nằm giữa hai số liệu thì dính với cả hai ("27 s → 0.9 s"). Mũi tên giữa hai chữ ("handler → service") vẫn ngắt bình thường, để không có khối chữ nào dài quá một dòng.
 - Bản cho Cloudflare Pages build bằng `npm run build:static` ra `web/dist`, tách khỏi bản build của server Go. Bản tĩnh không gọi `/api/portfolio` mà dùng nội dung gói lúc build, kèm `_headers` (header bảo mật giống server Go, có test Go giữ hai bên khớp nhau) và ảnh trong `content/media/`. Node cho Cloudflare ghim ở 24 (`web/.node-version`), đã build thử bằng Node 24.
+- Vercel không đọc `_headers`, nên các header nằm trong `web/vercel.json`, cùng lệnh build và thư mục kết quả; test Go kiểm tra header khớp server. Vercel lấy Node từ `engines` (`24.x`) trong `web/package.json`; một test giữ nó khớp `.node-version`. Dockerfile cũng chuyển sang Node 24 để mọi nơi build cùng một phiên bản.
 
 ## Còn mở
 
@@ -48,5 +50,5 @@ Ghi lại trong lúc bàn thiết kế. Mỗi dòng là quyết định của ch
 - Lưu nội dung và ảnh trong DB: chờ chủ trang cho biết sẽ sửa nội dung bằng cách nào.
 - Bố cục cho điện thoại (hiện camera chỉ lùi ra cho vừa màn hình hẹp).
 - Backend: form liên hệ, trang quản trị nội dung, thống kê lượt xem. Chưa làm, chờ chủ trang chọn.
-- Tạo tài khoản Cloudflare và project Pages (chủ trang tự làm, các bước trong README), rồi gắn link vào CV.
+- Tạo tài khoản Vercel (hoặc Cloudflare) và import repo (chủ trang tự làm, các bước trong README), rồi gắn link vào CV.
 - Bản cho điện thoại và bản HTML thường cho Google và trình đọc màn hình.

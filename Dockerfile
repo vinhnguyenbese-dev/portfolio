@@ -2,7 +2,7 @@
 
 # 1. The React page. Vite writes it into server/static/dist; the build also bundles
 #    content/portfolio.json as a fallback, so the content folder is needed here.
-FROM node:26-slim AS web
+FROM node:24-slim AS web
 WORKDIR /src/web
 COPY web/package.json web/package-lock.json ./
 RUN npm ci

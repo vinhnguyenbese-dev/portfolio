@@ -222,6 +222,41 @@ func TestStaticHostHeadersMatchTheServer(t *testing.T) {
 	}
 }
 
+// Vercel ignores _headers and takes its headers from web/vercel.json instead; they must say what
+// the server says too.
+func TestVercelHeadersMatchTheServer(t *testing.T) {
+	raw, err := os.ReadFile("../../../web/vercel.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var cfg struct {
+		Headers []struct {
+			Source  string
+			Headers []struct{ Key, Value string }
+		}
+	}
+	if err := json.Unmarshal(raw, &cfg); err != nil {
+		t.Fatalf("web/vercel.json is not valid JSON: %v", err)
+	}
+	everyPath := map[string]string{}
+	for _, rule := range cfg.Headers {
+		if rule.Source == "/(.*)" {
+			for _, h := range rule.Headers {
+				everyPath[h.Key] = h.Value
+			}
+		}
+	}
+	for key, want := range map[string]string{
+		"Content-Security-Policy": csp,
+		"X-Content-Type-Options":  "nosniff",
+		"Referrer-Policy":         "strict-origin-when-cross-origin",
+	} {
+		if everyPath[key] != want {
+			t.Errorf("web/vercel.json sends %s = %q on every path, want %q", key, everyPath[key], want)
+		}
+	}
+}
+
 func TestMissingFrontendBuildSaysHowToFixIt(t *testing.T) {
 	rec := do(newTestHandler(t, fstest.MapFS{}), "GET", "/", nil)
 	if rec.Code != http.StatusServiceUnavailable {
