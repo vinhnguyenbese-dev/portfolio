@@ -6,6 +6,7 @@ import { useStore } from '../state/store'
 import { coverCanvas } from './boardCanvas'
 import { toTexture } from './canvasUtil'
 import { BOOK_POS } from './layout'
+import { pageBend } from './leafMotion'
 import { bookFaces, type FaceSpec, type Turn } from './leaves'
 import { drawPage, type Hotspot } from './pageCanvas'
 
@@ -16,7 +17,6 @@ const CW = PW + 0.012 // cover width
 const CH = PH + 0.018 // cover depth
 const GAP = 0.003 // vertical spacing between stacked leaves
 const BASE_Y = 0.009
-const BEND = 0.08 // how far the outer edge lags behind while a page turns
 const SEG = 24
 const PAGE_EDGE = '#e4d9c0'
 
@@ -188,7 +188,7 @@ export function Book({ spec }: { spec: BookSpec }) {
       g.position.y = BASE_Y + GAP * ((K - 1 - j) * (1 - u) + j * u)
       const leaf = book.leaves[j]
       if (!leaf.cover) {
-        const bend = BEND * Math.sin(u * Math.PI) * dirs.current[j]
+        const bend = pageBend(a[j], dirs.current[j], closing)
         if (Math.abs(bend - bends.current[j]) > 0.0004 || (bend === 0 && bends.current[j] !== 0)) {
           bendGeometry(leaf.frontGeo, PW, bend, false)
           bendGeometry(leaf.backGeo, PW, bend, true)
