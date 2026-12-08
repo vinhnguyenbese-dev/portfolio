@@ -179,6 +179,57 @@
       "links": [],
       "color": "#2f3b3b",
       "featured": true
+    },
+    {
+      "id": "ar-physics",
+      "title": "AR thí nghiệm Vật lý 10",
+      "short": "AR Vật lý (khoá luận)",
+      "role": "Unity Developer (khoá luận tốt nghiệp)",
+      "duration": "2025, gần 3 tháng",
+      "team": "2 người",
+      "summary": "Khoá luận tốt nghiệp: app Android dùng thực tế tăng cường (AR) cho thí nghiệm Vật lý 10. Quét marker để hiện mô hình 3D, chỉnh thông số, xem mô phỏng rồi làm quiz.",
+      "problem": "Nhiều trường thiếu dụng cụ thí nghiệm, học sinh chỉ xem hình 2D trong sách nên khó hình dung thí nghiệm diễn ra thế nào.",
+      "architecture": [
+        {
+          "name": "Camera quét marker",
+          "tech": "Vuforia Engine"
+        },
+        {
+          "name": "Ứng dụng Unity",
+          "tech": "C#, Android"
+        },
+        {
+          "name": "Mô hình 3D",
+          "tech": "Blender, C# mô phỏng"
+        },
+        {
+          "name": "Quiz",
+          "tech": "chấm điểm ngay"
+        }
+      ],
+      "work": [
+        "Làm giao diện menu, chọn mô hình, nội dung và quiz; script chuyển cảnh",
+        "Dùng Vuforia nhận diện marker và hiện đúng mô hình 3D lên camera",
+        "Dựng mô hình con lắc đơn và lò xo bằng Blender, viết script C# mô phỏng theo thông số người dùng chọn",
+        "Viết phần quiz: kiểm tra đáp án, báo đúng sai kèm giải thích, hiện điểm"
+      ],
+      "results": [
+        "Nhóm hoàn thành 5 thí nghiệm về lực trong sách Vật lý 10",
+        "5 sinh viên sư phạm dùng thử, chấm 5/5 cho dễ hình dung hơn sách, hứng thú hơn và giao diện dễ dùng"
+      ],
+      "lessons": [
+        "Mô hình quá chi tiết làm trễ 1 tuần; chuyển sang mô hình nhẹ hơn để kịp tiến độ",
+        "AR phụ thuộc môi trường thật: thiếu sáng thì quét marker kém, mất marker thì mô hình bị trôi"
+      ],
+      "tech": [
+        "Unity",
+        "C#",
+        "Vuforia",
+        "Blender",
+        "Android"
+      ],
+      "links": [],
+      "color": "#3b2d4f"
     }
   ],
   "skills": {
